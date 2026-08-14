@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sort The Entered Array</title>
+    <title>Sort the Entered Array</title>
 </head>
 <body>
     <h1>Sort the Entered Array</h1>
@@ -21,11 +21,20 @@
     <script>
         function sortArray() {
             let arrayText = document.getElementById("arrayInput").value;
-            let arr = arrayText.split(",");
 
-            for (let i = 0; i < arr.length; i++) {
-                arr[i] = Number(arr[i].trim());
+            let arr = [];
+            let currentValue = "";
+
+            for (let i = 0; i < arrayText.length; i++) {
+                let ch = arrayText[i];
+                if (ch === ",") {
+                    arr.push(Number(currentValue.trim()));
+                    currentValue = "";
+                } else {
+                    currentValue += ch;
+                }
             }
+            arr.push(Number(currentValue.trim()));
 
             let originalText = "";
             for (let i = 0; i < arr.length; i++) {
