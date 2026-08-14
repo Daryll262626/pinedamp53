@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort the Entered Array</title>
+</head>
+<body>
+    <h1>Sort the Entered Array</h1>
+
+    <p>Enter array values (separated by commas):</p>
+    <input type="text" id="arrayInput">
+
+    <br><br>
+    <button onclick="sortArray()">Sort</button>
+
+    <h2>Original Array:</h2>
+    <p id="originalResult"></p>
+
+    <h2>Sorted Array:</h2>
+    <p id="sortedResult"></p>
+
+    <script>
+        function sortArray() {
+            let arrayText = document.getElementById("arrayInput").value;
+            let arr = arrayText.split(",");
+
+            for (let i = 0; i < arr.length; i++) {
+                arr[i] = Number(arr[i].trim());
+            }
+
+            let originalText = "";
+            for (let i = 0; i < arr.length; i++) {
+                originalText += "Index " + i + ": " + arr[i] + "<br>";
+            }
+            document.getElementById("originalResult").innerHTML = originalText;
+
+            let sortedArr = arr.slice();
+
+            for (let i = 0; i < sortedArr.length - 1; i++) {
+                for (let j = 0; j < sortedArr.length - 1 - i; j++) {
+                    if (sortedArr[j] > sortedArr[j + 1]) {
+                        let temp = sortedArr[j];
+                        sortedArr[j] = sortedArr[j + 1];
+                        sortedArr[j + 1] = temp;
+                    }
+                }
+            }
+
+            let sortedText = "";
+            for (let i = 0; i < sortedArr.length; i++) {
+                sortedText += "Index " + i + ": " + sortedArr[i] + "<br>";
+            }
+            document.getElementById("sortedResult").innerHTML = sortedText;
+        }
+    </script>
+</body>
+</html>
